@@ -52,9 +52,7 @@ class BoostCakeFormHelperTest extends CakeTestCase {
 			'label' => array('for' => 'name'),
 			'Name',
 			'/label',
-			array('div' => array('class' => 'input text')),
 			array('input' => array('name' => 'data[name]', 'type' => 'text', 'id' => 'name')),
-			'/div',
 			'/div'
 		));
 
@@ -70,9 +68,7 @@ class BoostCakeFormHelperTest extends CakeTestCase {
 			'label' => array('for' => 'name', 'class' => 'col col-lg-2 control-label'),
 			'Name',
 			'/label',
-			array('div' => array('class' => 'col col-lg-10')),
 			array('input' => array('name' => 'data[name]', 'type' => 'text', 'id' => 'name')),
-			'/div',
 			'/div'
 		));
 
@@ -81,9 +77,7 @@ class BoostCakeFormHelperTest extends CakeTestCase {
 			'label' => array('for' => 'name'),
 			'Name',
 			'/label',
-			array('div' => array('class' => 'input text')),
-			array('input' => array('name' => 'data[name]', 'type' => 'text', 'id' => 'name')),
-			'/div'
+			array('input' => array('name' => 'data[name]', 'type' => 'text', 'id' => 'name'))
 		));
 
 		$result = $this->Form->input('name', array('wrapInput' => false));
@@ -118,11 +112,9 @@ class BoostCakeFormHelperTest extends CakeTestCase {
 			'label' => array('for' => 'name'),
 			'Name',
 			'/label',
-			array('div' => array('class' => 'input text')),
 			'Before Input',
 			array('input' => array('name' => 'data[name]', 'type' => 'text', 'id' => 'name')),
 			'After Input',
-			'/div',
 			'/div'
 		));
 	}
@@ -131,15 +123,11 @@ class BoostCakeFormHelperTest extends CakeTestCase {
 		$result = $this->Form->input('name', array('type' => 'checkbox'));
 		$this->assertTags($result, array(
 			array('div' => array()),
-			array('div' => array('class' => 'input checkbox')),
-			array('div' => array('class' => 'checkbox')),
 			array('input' => array('type' => 'hidden', 'name' => 'data[name]', 'id' => 'name_', 'value' => '0')),
 			'label' => array('for' => 'name'),
-			array('input' => array('name' => 'data[name]', 'type' => 'checkbox', 'value' => '1', 'id' => 'name')),
-			' Name',
+			array('input' => array('name' => 'data[name]', 'type' => 'checkbox', 'data-toggle' => 'checkbox', 'value' => '1', 'id' => 'name')),
+			'Name',
 			'/label',
-			'/div',
-			'/div',
 			'/div'
 		));
 
@@ -153,12 +141,8 @@ class BoostCakeFormHelperTest extends CakeTestCase {
 			array('label' => array()),
 			'Name',
 			'/label',
-			array('div' => array('class' => 'input checkbox')),
-			array('div' => array('class' => 'checkbox')),
 			array('input' => array('type' => 'hidden', 'name' => 'data[name]', 'id' => 'name_', 'value' => '0')),
-			array('input' => array('name' => 'data[name]', 'type' => 'checkbox', 'value' => '1', 'id' => 'name')),
-			'/div',
-			'/div',
+			array('input' => array('name' => 'data[name]', 'type' => 'checkbox', 'data-toggle' => 'checkbox', 'value' => '1', 'id' => 'name')),
 			'/div'
 		));
 
@@ -168,13 +152,11 @@ class BoostCakeFormHelperTest extends CakeTestCase {
 		));
 		$this->assertTags($result, array(
 			array('div' => array()),
-			array('div' => array('class' => 'input checkbox')),
 			array('input' => array('type' => 'hidden', 'name' => 'data[name]', 'id' => 'name_', 'value' => '0')),
 			'label' => array('for' => 'name'),
-			array('input' => array('name' => 'data[name]', 'type' => 'checkbox', 'value' => '1', 'id' => 'name')),
-			' Name',
+			array('input' => array('name' => 'data[name]', 'type' => 'checkbox', 'data-toggle' => 'checkbox', 'value' => '1', 'id' => 'name')),
+			'Name',
 			'/label',
-			'/div',
 			'/div'
 		));
 	}
@@ -186,15 +168,11 @@ class BoostCakeFormHelperTest extends CakeTestCase {
 		));
 		$this->assertTags($result, array(
 			array('div' => array()),
-			array('div' => array('class' => 'input checkbox')),
-			array('div' => array('class' => 'checkbox')),
 			array('input' => array('type' => 'hidden', 'name' => 'data[name]', 'id' => 'name_', 'value' => '0')),
 			'label' => array('for' => 'name'),
-			array('input' => array('name' => 'data[name]', 'type' => 'checkbox', 'value' => '1', 'id' => 'name')),
-			' I want $1',
+			array('input' => array('name' => 'data[name]', 'type' => 'checkbox', 'data-toggle' => 'checkbox', 'value' => '1', 'id' => 'name')),
+			'I want $1',
 			'/label',
-			'/div',
-			'/div',
 			'/div'
 		));
 	}
@@ -300,7 +278,6 @@ class BoostCakeFormHelperTest extends CakeTestCase {
 		));
 		$this->assertTags($result, array(
 			array('div' => array()),
-			array('div' => array('class' => 'input radio')),
 			'fieldset' => array(),
 			'legend' => array(),
 			'Name',
@@ -315,7 +292,6 @@ class BoostCakeFormHelperTest extends CakeTestCase {
 			' This is two',
 			'/label',
 			'/fieldset',
-			'/div',
 			'/div'
 		));
 	}
@@ -336,7 +312,6 @@ class BoostCakeFormHelperTest extends CakeTestCase {
 			'label' => array('for' => 'ContactPassword', 'class' => 'col col-lg-2 control-label'),
 			'Password',
 			'/label',
-			array('div' => array('class' => 'input password')),
 			'input' => array(
 				'type' => 'password', 'name' => 'data[Contact][password]',
 				'id' => 'ContactPassword', 'class' => 'input-with-feedback form-error'
@@ -344,7 +319,6 @@ class BoostCakeFormHelperTest extends CakeTestCase {
 			array('span' => array('class' => 'help-block text-danger')),
 			'Please provide a password',
 			'/span',
-			'/div',
 			'/div'
 		));
 
@@ -361,12 +335,10 @@ class BoostCakeFormHelperTest extends CakeTestCase {
 			'label' => array('for' => 'ContactPassword', 'class' => 'col col-lg-2 control-label'),
 			'Password',
 			'/label',
-			array('div' => array('class' => 'input password')),
 			'input' => array(
 				'type' => 'password', 'name' => 'data[Contact][password]',
 				'id' => 'ContactPassword', 'class' => 'input-with-feedback form-error'
 			),
-			'/div',
 			'/div'
 		));
 
@@ -384,7 +356,6 @@ class BoostCakeFormHelperTest extends CakeTestCase {
 			'label' => array('for' => 'ContactPassword', 'class' => 'control-label'),
 			'Password',
 			'/label',
-			array('div' => array('class' => 'controls')),
 			array('div' => array('class' => 'input-append')),
 			'input' => array(
 				'type' => 'password', 'name' => 'data[Contact][password]',
@@ -397,9 +368,22 @@ class BoostCakeFormHelperTest extends CakeTestCase {
 			array('span' => array('class' => 'help-block text-danger')),
 			'Please provide a password',
 			'/span',
-			'/div',
 			'/div'
 		));
+	}
+
+	public function testEndForwardsSecurityAttributes() {
+		$this->Form->request['_Token'] = array('key' => 'testKey');
+		foreach (array(true, false) as $hide) {
+			$this->Form->create('Contact', array('url' => '/contacts/add'));
+			$result = $this->Form->end(array('hide' => $hide), array('form' => 'MyTestForm'));
+			$this->assertContains('form="MyTestForm"', $result);
+		}
+	}
+
+	public function testFileWithoutOptions() {
+		$result = $this->Form->file('Contact.file');
+		$this->assertContains('type="file"', $result);
 	}
 
 	public function testPostLink() {

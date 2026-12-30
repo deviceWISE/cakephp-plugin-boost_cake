@@ -12,6 +12,7 @@ class BoostCakeHtmlHelperTest extends CakeTestCase {
 
 	public function tearDown() {
 		unset($this->Html);
+		parent::tearDown();
 	}
 
 	public function testUseTag() {
@@ -37,6 +38,7 @@ class BoostCakeHtmlHelperTest extends CakeTestCase {
 	}
 
 	public function testImage() {
+		Configure::write('Asset.timestamp', false);
 		$result = $this->Html->image('', array('data-src' => 'holder.js/24x24'));
 		$this->assertTags($result, array(
 			'img' => array('src' => '/', 'data-src' => 'holder.js/24x24', 'alt' => '')

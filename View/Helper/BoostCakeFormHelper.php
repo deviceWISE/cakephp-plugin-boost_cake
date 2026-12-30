@@ -396,7 +396,7 @@ class BoostCakeFormHelper extends FormHelper
     }
 
 
-    public function end($options = null)
+    public function end($options = null, $secureAttributes = array())
     {
         $label = null;
         if (is_string($options)) {
@@ -428,9 +428,9 @@ class BoostCakeFormHelper extends FormHelper
         $html .= '</fieldset>';
 
         if (!isset($options['hide']) || $options['hide'] == false) {
-            $html .= (empty($options)) ? parent::end() : parent::end($options);
+            $html .= (empty($options)) ? parent::end(null, $secureAttributes) : parent::end($options, $secureAttributes);
         } else {
-            $html .= parent::end();
+            $html .= parent::end(null, $secureAttributes);
         }
 
         return $html;
@@ -465,7 +465,7 @@ class BoostCakeFormHelper extends FormHelper
      * @param array $options Array of HTML attributes.
      */
 
-    public function file($fieldName, $options)
+    public function file($fieldName, $options = array())
     {
         $this->_fieldName = $fieldName;
 

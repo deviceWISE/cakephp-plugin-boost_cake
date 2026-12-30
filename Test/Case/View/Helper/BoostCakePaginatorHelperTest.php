@@ -98,9 +98,8 @@ class BoostCakePaginatorHelperTest extends CakeTestCase {
 			'div' => 'pagination'
 		));
 
-		$version = (float)Configure::version();
 		$pageOne = '/index/page:1';
-		if ($version >= 2.4) {
+		if (version_compare(Configure::version(), '2.4', '>=')) {
 			$pageOne = '/';
 		}
 
@@ -159,9 +158,8 @@ class BoostCakePaginatorHelperTest extends CakeTestCase {
 			'div' => 'pagination'
 		));
 
-		$version = (float)Configure::version();
 		$pageOne = '/index/page:1';
-		if ($version >= 2.4) {
+		if (version_compare(Configure::version(), '2.4', '>=')) {
 			$pageOne = '/';
 		}
 
@@ -197,9 +195,8 @@ class BoostCakePaginatorHelperTest extends CakeTestCase {
 			'ul' => 'pagination'
 		));
 
-		$version = (float)Configure::version();
 		$pageOne = '/index/page:1';
-		if ($version >= 2.4) {
+		if (version_compare(Configure::version(), '2.4', '>=')) {
 			$pageOne = '/';
 		}
 
@@ -335,9 +332,8 @@ class BoostCakePaginatorHelperTest extends CakeTestCase {
 			'last' => 1,
 		));
 
-		$version = (float)Configure::version();
 		$pageOne = '/index/page:1';
-		if ($version >= 2.4) {
+		if (version_compare(Configure::version(), '2.4', '>=')) {
 			$pageOne = '/';
 		}
 
